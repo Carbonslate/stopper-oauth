@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official Stopper OAuth documentation for developers.">
+    <title>Documentation — Stopper</title>
+
+    <style>
+        :root {
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-soft: #eff6ff;
+            --code: #111827;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                "Segoe UI", sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .topbar {
+            height: 66px;
+            padding: 0 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(12px);
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 750;
+            letter-spacing: -.8px;
+        }
+
+        .brand-mark {
+            width: 25px;
+            height: 25px;
+            color: var(--primary);
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .top-links a {
+            color: var(--muted);
+        }
+
+        .layout {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 245px minmax(0, 790px);
+            gap: 75px;
+            padding: 45px 32px 110px;
+        }
+
+        aside {
+            position: sticky;
+            top: 105px;
+            height: calc(100vh - 125px);
+            overflow-y: auto;
+            padding-right: 12px;
+        }
+
+        .nav-group {
+            margin-bottom: 27px;
+        }
+
+        .nav-heading {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #94a3b8;
+            font-weight: 750;
+            margin: 0 0 9px 10px;
+        }
+
+        .nav-group a {
+            display: block;
+            padding: 7px 10px;
+            border-radius: 6px;
+            color: var(--muted);
+            font-size: 13px;
+            transition: .15s;
+        }
+
+        .nav-group a:hover,
+        .nav-group a.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        section {
+            margin-bottom: 58px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 45px;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin: 12px 0 15px;
+        }
+
+        h2 {
+            font-size: 25px;
+            letter-spacing: -.8px;
+            margin: 0 0 13px;
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 28px 0 8px;
+        }
+
+        p {
+            color: #475569;
+            margin: 12px 0;
+        }
+
+        .lead {
+            font-size: 17px;
+            max-width: 670px;
+        }
+
+        .callout {
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 15px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin: 22px 0;
+        }
+
+        .callout.warning {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #92400e;
+        }
+
+        .code-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 21px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        pre {
+            background: var(--code);
+            color: #e5e7eb;
+            padding: 19px;
+            border-radius: 9px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 9px 0 18px;
+        }
+
+        code {
+            font-family: "Cascadia Code", Consolas, monospace;
+        }
+
+        :not(pre)>code {
+            background: #f1f5f9;
+            color: #1d4ed8;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: .88em;
+        }
+
+        .copy {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            padding: 5px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .copy:hover {
+            background: var(--surface);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        .tab {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            padding: 10px 13px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .step {
+            display: flex;
+            gap: 13px;
+            margin: 20px 0;
+        }
+
+        .step-number {
+            width: 27px;
+            height: 27px;
+            flex: 0 0 27px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 750;
+            font-size: 12px;
+        }
+
+        .step strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .step p {
+            margin: 3px 0;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 650;
+        }
+
+        ul {
+            padding-left: 22px;
+            color: #475569;
+        }
+
+        li {
+            margin: 7px 0;
+        }
+
+        .login-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 18px 0;
+            width: fit-content;
+        }
+
+        .stopper-login {
+            display: block;
+            width: 34px;
+            height: 34px;
+            color: var(--primary);
+            cursor: pointer;
+            outline-offset: 5px;
+            transition: opacity .15s, transform .15s;
+        }
+
+        .stopper-login:hover {
+            opacity: .75;
+            transform: scale(1.06);
+        }
+
+        .stopper-login:focus-visible {
+            outline: 2px solid var(--primary);
+            border-radius: 50%;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            aside {
+                position: static;
+                height: auto;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 18px;
+            }
+
+            .nav-group {
+                margin-bottom: 14px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .topbar {
+                padding: 0 17px;
+            }
+
+            .top-links {
+                gap: 12px;
+                font-size: 11px;
+            }
+
+            .layout {
+                padding: 28px 18px 70px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="../" class="brand">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="5" />
+                <path d="M17 17L31 31" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            stopper
+        </a>
+
+        <nav class="top-links">
+            <a href="#introduction">Docs</a>
+            <a href="../developers/">Developer Portal</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+
+        <aside>
+            <div class="nav-group">
+                <div class="nav-heading">Introduction</div>
+                <a href="#introduction">Overview</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#concepts">Core concepts</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-heading">Getting started</div>
+                <a href="#create-app">Create an application</a>
+                <a href="#quickstart">Quickstart</a>
+                <a href="#html">HTML and JavaScript</a>
+                <a href="#react">React</a>
+                <a href="#nextjs">Next.js</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-heading">SDK</div>
+                <a href="#signin">Sign in</a>
+                <a href="#user-data">Access user data</a>
+                <a href="#signout">Sign out</a>
+                <a href="#errors">Error handling</a>
+                <a href="#user-object">User object</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-heading">Application configuration</div>
+                <a href="#consent">Consent screen</a>
+                <a href="#redirects">Redirect URLs</a>
+                <a href="#permissions">Permissions</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-heading">Reference</div>
+                <a href="#api-reference">API reference</a>
+                <a href="#security">Security</a>
+                <a href="#faq">FAQ</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-heading">Community</div>
+                <a href="#partnerships">Partnerships</a>
+            </div>
+        </aside>
+
+        <main>
+
+            <!-- INTRODUCTION -->
+
+            <section id="introduction">
+                <div class="eyebrow">Official developer documentation</div>
+                <h1>Build with Stopper.</h1>
+
+                <p class="lead">
+                    Add authentication to your application with Stopper.
+                    Let people use their Stopper account to sign in to your
+                    website, service, or application.
+                </p>
+
+                <div class="callout">
+                    <strong>New to Stopper?</strong>
+                    Start by creating an application in the Developer Portal.
+                    Then follow the integration guide for your framework.
+                </div>
+            </section>
+
+            <!-- HOW IT WORKS -->
+
+            <section id="how-it-works">
+                <h2>How it works</h2>
+
+                <p>
+                    Stopper is designed to handle the authentication process
+                    and return an authorized user's profile to your application.
+                </p>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Your application requests authentication</strong>
+                        <p>The user selects your Continue with Stopper SVG login control.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Stopper authenticates the user</strong>
+                        <p>The user signs in or creates a Stopper account.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>The user reviews the consent screen</strong>
+                        <p>Stopper displays your application and requested permissions.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Your application receives the user profile</strong>
+                        <p>The SDK completes authorization and returns the user object.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONCEPTS -->
+
+            <section id="concepts">
+                <h2>Core concepts</h2>
+
+                <table>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Application</td>
+                        <td>Your registered website or software.</td>
+                    </tr>
+                    <tr>
+                        <td>Client ID</td>
+                        <td>Public identifier for your application.</td>
+                    </tr>
+                    <tr>
+                        <td>Consent screen</td>
+                        <td>Where users review and approve requested access.</td>
+                    </tr>
+                    <tr>
+                        <td>SDK</td>
+                        <td>JavaScript library for integrating Stopper.</td>
+                    </tr>
+                    <tr>
+                        <td>User object</td>
+                        <td>Profile information returned after sign-in.</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- CREATE APPLICATION -->
+
+            <section id="create-app">
+                <h2>Create an application</h2>
+                <p>Before integrating Stopper, register your application.</p>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Open the Developer Portal</strong>
+                        <p>Go to the Applications section.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Create an application</strong>
+                        <p>Enter your application's name and website URL.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Configure your application</strong>
+                        <p>Set redirect URLs, permissions, and branding.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Save your application</strong>
+                        <p>Your application configuration will be available in the portal.</p>
+                    </div>
+                </div>
+
+                <div class="callout">
+                    Keep your application configuration up to date.
+                    Your registered redirect URLs and requested permissions
+                    should match your integration.
+                </div>
+            </section>
+
+            <!-- QUICKSTART -->
+
+            <section id="quickstart">
+                <h2>Quickstart</h2>
+
+                <p>
+                    Choose your framework and follow the integration instructions.
+                    Stopper provides a JavaScript SDK interface.
+                </p>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="html-tab">HTML / JS</button>
+                    <button class="tab" data-tab="react-tab">React</button>
+                    <button class="tab" data-tab="next-tab">Next.js</button>
+                </div>
+
+                <div class="tab-content active" id="html-tab">
+                    <p>
+                        Add the Stopper SVG directly to your HTML and load the SDK.
+                    </p>
+
+                    <pre><code>&lt;svg
+    id="stopper-login"
+    viewBox="0 0 48 48"
+    width="34"
+    height="34"
+    role="button"
+    tabindex="0"
+    aria-label="Continue with Stopper"
+    style="cursor: pointer;"
+&gt;
+    &lt;circle cx="24" cy="24" r="17"
+        fill="none" stroke="currentColor" stroke-width="5" /&gt;
+    &lt;path d="M17 17L31 31"
+        fill="none" stroke="currentColor" stroke-width="5"
+        stroke-linecap="round" /&gt;
+&lt;/svg&gt;
+
+&lt;script src="https://carbonslate.github.io/stopper-oauth/sdk.js"&gt;&lt;/script&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
+
+                    <p>Create <code>app.js</code>:</p>
+
+                    <pre><code>let stopperUser = null;
+
+async function signIn() {
+    try {
+        stopperUser = await Stopper.signIn("YOUR_APP_NAME");
+
+        console.log("Signed in:", stopperUser);
+
+        localStorage.setItem(
+            "stopperUser",
+            JSON.stringify(stopperUser)
+        );
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+const login = document.getElementById("stopper-login");
+
+login.addEventListener("click", signIn);
+
+login.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        signIn();
+    }
+});</code></pre>
+                </div>
+
+                <div class="tab-content" id="react-tab">
+                    <p>
+                        Use the SVG element as the login control in your React component.
+                        No additional React package is required by this example.
+                    </p>
+
+                    <pre><code>import { useEffect, useState } from "react";
+
+export default function App() {
+    const [sdkReady, setSdkReady] = useState(false);
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (window.Stopper) {
+            setSdkReady(true);
+            return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://carbonslate.github.io/stopper-oauth/sdk.js";
+        script.async = true;
+
+        script.onload = () => setSdkReady(true);
+        script.onerror = () => {
+            setError("Failed to load Stopper SDK.");
+        };
+
+        document.body.appendChild(script);
+
+        return () => script.remove();
+    }, []);
+
+    async function signIn() {
+        if (!sdkReady) return;
+
+        setError("");
+
+        try {
+            const result = await window.Stopper.signIn("YOUR_APP_NAME");
+
+            setUser(result);
+
+            localStorage.setItem(
+                "stopperUser",
+                JSON.stringify(result)
+            );
+        } catch (error) {
+            setError(error.message || "Sign-in failed.");
+        }
+    }
+
+    function handleKeyDown(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            signIn();
+        }
+    }
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;My Application&lt;/h1&gt;
+
+            &lt;svg
+                viewBox="0 0 48 48"
+                width="34"
+                height="34"
+                role="button"
+                tabIndex={0}
+                aria-label="Continue with Stopper"
+                aria-disabled={!sdkReady}
+                style={{
+                    cursor: sdkReady ? "pointer" : "not-allowed",
+                    opacity: sdkReady ? 1 : 0.5
+                }}
+                onClick={signIn}
+                onKeyDown={handleKeyDown}
+            &gt;
+                &lt;circle
+                    cx="24"
+                    cy="24"
+                    r="17"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                /&gt;
+                &lt;path
+                    d="M17 17L31 31"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                /&gt;
+            &lt;/svg&gt;
+
+            {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
+
+            {user &amp;&amp; (
+                &lt;div&gt;
+                    &lt;h2&gt;Welcome, {user.name}&lt;/h2&gt;
+                    &lt;p&gt;{user.email}&lt;/p&gt;
+                &lt;/div&gt;
+            )}
+        &lt;/main&gt;
+    );
+}</code></pre>
+                </div>
+
+                <div class="tab-content" id="next-tab">
+                    <p>
+                        Next.js uses a Client Component for browser-based authentication.
+                        Create <code>StopperLogin.jsx</code>.
+                    </p>
+
+                    <pre><code>"use client";
+
+import { useEffect, useState } from "react";
+
+export default function StopperLogin() {
+    const [ready, setReady] = useState(false);
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (window.Stopper) {
+            setReady(true);
+            return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://carbonslate.github.io/stopper-oauth/sdk.js";
+        script.async = true;
+
+        script.onload = () => setReady(true);
+        script.onerror = () => {
+            setError("Could not load Stopper SDK.");
+        };
+
+        document.body.appendChild(script);
+
+        return () => script.remove();
+    }, []);
+
+    async function signIn() {
+        if (!ready) return;
+
+        setError("");
+
+        try {
+            const result = await window.Stopper.signIn("YOUR_APP_NAME");
+
+            setUser(result);
+
+            localStorage.setItem(
+                "stopperUser",
+                JSON.stringify(result)
+            );
+        } catch (error) {
+            setError(error.message || "Sign-in failed.");
+        }
+    }
+
+    function handleKeyDown(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            signIn();
+        }
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;svg
+                viewBox="0 0 48 48"
+                width="34"
+                height="34"
+                role="button"
+                tabIndex={0}
+                aria-label="Continue with Stopper"
+                aria-disabled={!ready}
+                style={{
+                    cursor: ready ? "pointer" : "not-allowed",
+                    opacity: ready ? 1 : 0.5
+                }}
+                onClick={signIn}
+                onKeyDown={handleKeyDown}
+            &gt;
+                &lt;circle
+                    cx="24"
+                    cy="24"
+                    r="17"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                /&gt;
+                &lt;path
+                    d="M17 17L31 31"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                /&gt;
+            &lt;/svg&gt;
+
+            {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
+
+            {user &amp;&amp; (
+                &lt;div&gt;
+                    &lt;h2&gt;Welcome, {user.name}&lt;/h2&gt;
+                    &lt;p&gt;{user.username}&lt;/p&gt;
+                    &lt;p&gt;{user.email}&lt;/p&gt;
+                &lt;/div&gt;
+            )}
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+                    <p>Use the component in your application:</p>
+
+                    <pre><code>import StopperLogin from "./StopperLogin";
+
+export default function Page() {
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;My Application&lt;/h1&gt;
+            &lt;StopperLogin /&gt;
+        &lt;/main&gt;
+    );
+}</code></pre>
+
+                    <p>
+                        The authentication interaction runs in the browser.
+                        For production applications, validate authentication
+                        on your server and establish your own server-side session.
+                    </p>
+                </div>
+            </section>
+
+            <!-- HTML GUIDE -->
+
+            <section id="html">
+                <h2>HTML and JavaScript</h2>
+
+                <p>
+                    Follow these steps to integrate Stopper into a standard
+                    HTML and JavaScript project.
+                </p>
+
+                <h3>1. Add the Stopper SVG login control</h3>
+
+                <p>
+                    The SVG itself is the login control. It is not an icon
+                    placed inside an HTML button.
+                </p>
+
+                <pre><code>&lt;svg
+    id="stopper-login"
+    viewBox="0 0 48 48"
+    width="34"
+    height="34"
+    role="button"
+    tabindex="0"
+    aria-label="Continue with Stopper"
+    style="cursor: pointer;"
+&gt;
+    &lt;circle
+        cx="24"
+        cy="24"
+        r="17"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="5"
+    /&gt;
+
+    &lt;path
+        d="M17 17L31 31"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="5"
+        stroke-linecap="round"
+    /&gt;
+&lt;/svg&gt;</code></pre>
+
+                <h3>2. Load the Stopper SDK</h3>
+
+                <pre><code>&lt;script src="https://carbonslate.github.io/stopper-oauth/sdk.js"&gt;&lt;/script&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
+
+                <h3>3. Connect the SVG to Stopper</h3>
+
+                <p>Create <code>app.js</code>:</p>
+
+                <pre><code>let stopperUser = null;
+
+async function signIn() {
+    try {
+        stopperUser = await Stopper.signIn("YOUR_APP_NAME");
+
+        console.log("Signed in:", stopperUser);
+
+        localStorage.setItem(
+            "stopperUser",
+            JSON.stringify(stopperUser)
+        );
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+const login = document.getElementById("stopper-login");
+
+login.addEventListener("click", signIn);
+
+login.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        signIn();
+    }
+});</code></pre>
+
+                <h3>4. Access user information</h3>
+
+                <pre><code>const user = JSON.parse(
+    localStorage.getItem("stopperUser")
+);
+
+console.log(user?.id);
+console.log(user?.name);
+console.log(user?.username);
+console.log(user?.email);</code></pre>
+            </section>
+
+            <!-- REACT GUIDE -->
+
+            <section id="react">
+                <h2>React integration</h2>
+
+                <p>
+                    Integrate Stopper into React using the JavaScript SDK.
+                    Load the SDK once and call it from an SVG interaction.
+                </p>
+
+                <h3>1. Create a Stopper login component</h3>
+
+                <p>Create <code>StopperLogin.jsx</code>:</p>
+
+                <pre><code>import { useEffect, useState } from "react";
+
+export default function StopperLogin() {
+    const [sdkReady, setSdkReady] = useState(false);
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (window.Stopper) {
+            setSdkReady(true);
+            return;
+        }
+
+        const script = document.createElement("script");
+
+        script.src = "https://carbonslate.github.io/stopper-oauth/sdk.js";
+        script.async = true;
+
+        script.onload = () => setSdkReady(true);
+        script.onerror = () => {
+            setError("Could not load Stopper SDK.");
+        };
+
+        document.body.appendChild(script);
+
+        return () => {
+            script.remove();
+        };
+    }, []);
+
+    async function handleSignIn() {
+        if (!sdkReady) return;
+
+        setError("");
+
+        try {
+            const result = await window.Stopper.signIn("YOUR_APP_NAME");
+
+            setUser(result);
+
+            localStorage.setItem(
+                "stopperUser",
+                JSON.stringify(result)
+            );
+        } catch (error) {
+            setError(error.message || "Sign-in failed.");
+        }
+    }
+
+    function handleKeyDown(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            handleSignIn();
+        }
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;svg
+                viewBox="0 0 48 48"
+                width="34"
+                height="34"
+                role="button"
+                tabIndex={0}
+                aria-label="Continue with Stopper"
+                aria-disabled={!sdkReady}
+                style={{
+                    cursor: sdkReady ? "pointer" : "not-allowed",
+                    opacity: sdkReady ? 1 : 0.5
+                }}
+                onClick={handleSignIn}
+                onKeyDown={handleKeyDown}
+            &gt;
+                &lt;circle
+                    cx="24"
+                    cy="24"
+                    r="17"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                /&gt;
+
+                &lt;path
+                    d="M17 17L31 31"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                /&gt;
+            &lt;/svg&gt;
+
+            {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
+
+            {user &amp;&amp; (
+                &lt;div&gt;
+                    &lt;h2&gt;Welcome, {user.name}&lt;/h2&gt;
+                    &lt;p&gt;{user.username}&lt;/p&gt;
+                    &lt;p&gt;{user.email}&lt;/p&gt;
+                &lt;/div&gt;
+            )}
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+                <h3>2. Use the component</h3>
+
+                <pre><code>import StopperLogin from "./StopperLogin";
+
+export default function App() {
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;My Application&lt;/h1&gt;
+            &lt;StopperLogin /&gt;
+        &lt;/main&gt;
+    );
+}</code></pre>
+
+                <h3>3. Access the returned user</h3>
+
+                <p>
+                    The component stores the returned profile in React state.
+                    You can use the user object to update your application's interface.
+                </p>
+
+                <pre><code>user?.id
+user?.name
+user?.username
+user?.email</code></pre>
+            </section>
+
+            <!-- NEXT.JS GUIDE -->
+
+            <section id="nextjs">
+                <h2>Next.js integration</h2>
+
+                <p>
+                    In Next.js, browser-based authentication belongs in a
+                    Client Component. Use <code>"use client"</code> and load
+                    the SDK after the component mounts.
+                </p>
+
+                <h3>1. Create a Client Component</h3>
+
+                <p>Create <code>components/StopperLogin.jsx</code>:</p>
+
+                <pre><code>"use client";
+
+import { useEffect, useState } from "react";
+
+export default function StopperLogin() {
+    const [ready, setReady] = useState(false);
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (window.Stopper) {
+            setReady(true);
+            return;
+        }
+
+        const script = document.createElement("script");
+
+        script.src = "https://carbonslate.github.io/stopper-oauth/sdk.js";
+        script.async = true;
+
+        script.onload = () => setReady(true);
+        script.onerror = () => {
+            setError("Could not load Stopper SDK.");
+        };
+
+        document.body.appendChild(script);
+
+        return () => script.remove();
+    }, []);
+
+    async function signIn() {
+        if (!ready) return;
+
+        setError("");
+
+        try {
+            const result = await window.Stopper.signIn("YOUR_APP_NAME");
+
+            setUser(result);
+
+            localStorage.setItem(
+                "stopperUser",
+                JSON.stringify(result)
+            );
+        } catch (error) {
+            setError(error.message || "Sign-in failed.");
+        }
+    }
+
+    function handleKeyDown(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            signIn();
+        }
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;svg
+                viewBox="0 0 48 48"
+                width="34"
+                height="34"
+                role="button"
+                tabIndex={0}
+                aria-label="Continue with Stopper"
+                aria-disabled={!ready}
+                style={{
+                    cursor: ready ? "pointer" : "not-allowed",
+                    opacity: ready ? 1 : 0.5
+                }}
+                onClick={signIn}
+                onKeyDown={handleKeyDown}
+            &gt;
+                &lt;circle
+                    cx="24"
+                    cy="24"
+                    r="17"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                /&gt;
+
+                &lt;path
+                    d="M17 17L31 31"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                /&gt;
+            &lt;/svg&gt;
+
+            {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
+
+            {user &amp;&amp; (
+                &lt;div&gt;
+                    &lt;h2&gt;Welcome, {user.name}&lt;/h2&gt;
+                    &lt;p&gt;{user.email}&lt;/p&gt;
+                &lt;/div&gt;
+            )}
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+                <h3>2. Import the component</h3>
+
+                <p>For example, in <code>app/page.jsx</code>:</p>
+
+                <pre><code>import StopperLogin from "@/components/StopperLogin";
+
+export default function Home() {
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;My Application&lt;/h1&gt;
+            &lt;StopperLogin /&gt;
+        &lt;/main&gt;
+    );
+}</code></pre>
+
+                <h3>3. Production authentication</h3>
+
+                <p>
+                    The browser example demonstrates the intended SDK interface.
+                    Production applications should validate authentication on the
+                    server and establish their own server-side session.
+                </p>
+            </section>
+
+            <!-- SIGN IN -->
+
+            <section id="signin">
+                <h2>Sign in</h2>
+
+                <p>
+                    Call the SDK method when the user activates your SVG login control.
+                </p>
+
+                <pre><code>const user = await Stopper.signIn("YOUR_APP_NAME");</code></pre>
+
+                <p>
+                    The method is intended to return a Promise resolving to
+                    the authorized user profile.
+                </p>
+
+                <h3>Example login control</h3>
+
+                <div class="login-preview">
+                    <svg class="stopper-login" viewBox="0 0 48 48" role="button" tabindex="0"
+                        aria-label="Continue with Stopper">
+                        <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="5" />
+                        <path d="M17 17L31 31" fill="none" stroke="currentColor" stroke-width="5"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span>Continue with Stopper</span>
+                </div>
+
+                <p>
+                    This is a visual example. Connect the SVG to the SDK using
+                    the integration instructions above.
+                </p>
+            </section>
+
+            <!-- USER DATA -->
+
+            <section id="user-data">
+                <h2>Access user data</h2>
+
+                <p>
+                    The example integrations store the returned profile under
+                    the <code>stopperUser</code> localStorage key.
+                </p>
+
+                <pre><code>const user = JSON.parse(
+    localStorage.getItem("stopperUser")
+);
+
+console.log(user?.id);
+console.log(user?.name);
+console.log(user?.username);
+console.log(user?.email);</code></pre>
+
+                <div class="callout warning">
+                    Data in localStorage is controlled by the browser.
+                    Do not use a locally stored profile as proof of authentication.
+                    Verify credentials on your server.
+                </div>
+            </section>
+
+            <!-- SIGN OUT -->
+
+            <section id="signout">
+                <h2>Sign out</h2>
+
+                <p>
+                    Remove the locally stored profile when signing out
+                    of your application.
+                </p>
+
+                <pre><code>localStorage.removeItem("stopperUser");</code></pre>
+
+                <div class="callout warning">
+                    This clears your application's local profile.
+                    It does not necessarily end the user's Stopper account
+                    session or revoke previously issued tokens.
+                </div>
+            </section>
+
+            <!-- ERRORS -->
+
+            <section id="errors">
+                <h2>Error handling</h2>
+
+                <p>Handle authentication errors using a try/catch block.</p>
+
+                <pre><code>try {
+    const user = await Stopper.signIn("YOUR_APP_NAME");
+
+    console.log("Signed in:", user);
+} catch (error) {
+    console.error("Stopper error:", error.message);
+}</code></pre>
+
+                <p>
+                    Handle errors gracefully and give users a way to retry authentication.
+                    Do not expose sensitive server-side information in error messages.
+                </p>
+            </section>
+
+            <!-- USER OBJECT -->
+
+            <section id="user-object">
+                <h2>User object</h2>
+
+                <p>
+                    A successful sign-in is expected to return the following
+                    profile fields.
+                </p>
+
+                <pre><code>{
+    id: "usr_123456",
+    name: "Alex",
+    username: "alex",
+    email: "alex@example.com"
+}</code></pre>
+
+                <table>
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Unique Stopper user ID.</td>
+                    </tr>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td>Display name.</td>
+                    </tr>
+                    <tr>
+                        <td><code>username</code></td>
+                        <td>Stopper username.</td>
+                    </tr>
+                    <tr>
+                        <td><code>email</code></td>
+                        <td>Email address.</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- CONSENT -->
+
+            <section id="consent">
+                <h2>Consent screen</h2>
+
+                <p>
+                    Your application's consent screen explains who is requesting
+                    access and what information the application wants to receive.
+                </p>
+
+                <p>Configure these details in the Developer Portal:</p>
+
+                <ul>
+                    <li>Application name</li>
+                    <li>Application logo</li>
+                    <li>Application description</li>
+                    <li>Website URL</li>
+                    <li>Requested permissions</li>
+                    <li>Privacy policy URL</li>
+                    <li>Terms of service URL</li>
+                </ul>
+
+                <p>
+                    Users should be able to review the application identity
+                    and requested permissions before granting access.
+                </p>
+            </section>
+
+            <!-- REDIRECT URLS -->
+
+            <section id="redirects">
+                <h2>Redirect URLs</h2>
+
+                <p>
+                    Register the URLs Stopper is allowed to redirect users to
+                    after authorization. Use HTTPS in production and exact URL matching.
+                </p>
+
+                <div class="callout warning">
+                    Never accept arbitrary redirect URLs from an authentication request.
+                    Redirect destinations must be validated against the application's
+                    registered configuration.
+                </div>
+            </section>
+
+            <!-- PERMISSIONS -->
+
+            <section id="permissions">
+                <h2>Permissions</h2>
+
+                <p>
+                    Applications should request only the information they need.
+                    Stopper should display the requested permissions on the consent screen.
+                </p>
+
+                <table>
+                    <tr>
+                        <th>Profile field</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>ID</td>
+                        <td>Unique account identifier.</td>
+                    </tr>
+                    <tr>
+                        <td>Name</td>
+                        <td>User's display name.</td>
+                    </tr>
+                    <tr>
+                        <td>Username</td>
+                        <td>User's Stopper username.</td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>User's email address.</td>
+                    </tr>
+                </table>
+
+                <p>
+                    Actual permission identifiers and access enforcement must be
+                    implemented by the Stopper authorization service.
+                </p>
+            </section>
+
+            <!-- API REFERENCE -->
+
+            <section id="api-reference">
+                <h2>API reference</h2>
+
+                <h3>Stopper.signIn(application)</h3>
+
+                <p>Starts the authentication flow for the specified application.</p>
+
+                <table>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>application</code></td>
+                        <td>String</td>
+                        <td>Application identifier used by the SDK.</td>
+                    </tr>
+                </table>
+
+                <p><strong>Returns:</strong> A Promise resolving to the user object.</p>
+
+                <pre><code>const user = await Stopper.signIn("YOUR_APP_NAME");</code></pre>
+
+                <h3>Example result</h3>
+
+                <pre><code>{
+    id: "usr_123456",
+    name: "Alex",
+    username: "alex",
+    email: "alex@example.com"
+}</code></pre>
+
+                <h3>SDK URL</h3>
+
+                <pre><code>https://carbonslate.github.io/stopper-oauth/sdk.js</code></pre>
+
+                <h3>SDK global</h3>
+
+                <pre><code>Stopper</code></pre>
+            </section>
+
+            <!-- SECURITY -->
+
+            <section id="security">
+                <h2>Security best practices</h2>
+
+                <ul>
+                    <li>Use HTTPS in production.</li>
+                    <li>Never expose client secrets in frontend code.</li>
+                    <li>Validate authentication on your server.</li>
+                    <li>Register exact redirect URLs.</li>
+                    <li>Request only necessary permissions.</li>
+                    <li>Use Authorization Code Flow with PKCE for public clients.</li>
+                    <li>Validate authorization responses before establishing sessions.</li>
+                    <li>Protect server-side tokens and credentials.</li>
+                </ul>
+            </section>
+
+            <!-- FAQ -->
+
+            <section id="faq">
+                <h2>Frequently asked questions</h2>
+
+                <h3>Do users need a Stopper account?</h3>
+                <p>
+                    Yes. Users must sign in or create a Stopper account to authenticate.
+                </p>
+
+                <h3>Can I use Stopper with React?</h3>
+                <p>
+                    Yes. The JavaScript SDK can be loaded into React applications.
+                </p>
+
+                <h3>Can I use Stopper with Next.js?</h3>
+                <p>
+                    Yes. Use a Client Component for browser-based SDK interactions.
+                </p>
+
+                <h3>Is the SVG a regular HTML button?</h3>
+                <p>
+                    No. The SVG element itself acts as the login control.
+                    It receives click and keyboard interactions directly.
+                </p>
+
+                <h3>Can I customize the consent screen?</h3>
+                <p>
+                    Your application's consent screen and branding are intended
+                    to be configured through the Developer Portal.
+                </p>
+
+                <h3>Does Stopper store my application's user sessions?</h3>
+                <p>
+                    Your application is responsible for maintaining its own
+                    authenticated session.
+                </p>
+
+                <h3>Can I use localStorage as authentication?</h3>
+                <p>
+                    No. localStorage is useful for storing display information,
+                    but it is not a trusted authentication mechanism.
+                </p>
+            </section>
+
+            <!-- PARTNERSHIPS -->
+
+            <section id="partnerships">
+                <h2>Partnerships</h2>
+
+                <p>
+                    We welcome opportunities to collaborate with developers,
+                    platforms, and technology partners.
+                </p>
+
+                <h3>Integration partners</h3>
+                <p>
+                    Bring Stopper authentication into your products and services.
+                </p>
+
+                <h3>Technology partners</h3>
+                <p>
+                    Collaborate on authentication infrastructure and developer tools.
+                </p>
+
+                <h3>Platform partners</h3>
+                <p>
+                    Explore integrations across platforms and ecosystems.
+                </p>
+
+                <p>
+                    Contact Carbonslate through its designated partnership channel
+                    to discuss opportunities.
+                </p>
+            </section>
+
+            <!-- IMPLEMENTATION STATUS -->
+
+            <div class="callout warning">
+                <strong>SDK implementation status:</strong>
+                These guides document the intended Stopper SDK interface.
+                The SDK URL, OAuth authorization service, consent handling,
+                token exchange, and user profile endpoint must be implemented
+                and deployed before these examples can authenticate real users.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        Stopper by Carbonslate
+    </footer>
+
+    <script>
+        // Documentation tabs
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".tab").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                document.querySelectorAll(".tab-content").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                tab.classList.add("active");
+
+                document.getElementById(tab.dataset.tab)
+                    .classList.add("active");
+            });
+        });
+
+        // Active sidebar section
+
+        const links = document.querySelectorAll("aside a");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+
+                links.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === "#" + entry.target.id
+                    );
+                });
+            });
+        }, {
+            rootMargin: "-15% 0px -75% 0px"
+        });
+
+        document.querySelectorAll("main section").forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+
+</html>
